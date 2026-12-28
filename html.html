@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asif Khan | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Asif Khan, a computer science diploma student. Shows skills, project, education and contact details on a bold blue and yellow one-page site with a colour switcher.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7ff;--ink:#141a3d;--hero:#2736c4;--on:#fff;--pop:#ffc933;--line:#c9d0f2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1330;--ink:#e8ebff;--line:#313a75;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1330;--ink:#e8ebff;--line:#313a75;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+.w{max-width:920px;margin:auto;padding:0 22px}
+header{background:var(--hero);color:var(--on);padding:22px 0 64px}
+nav{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:72px}
+nav a{color:inherit;text-decoration:none;font-weight:600}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(4rem,17vw,9.5rem);font-weight:800;letter-spacing:-.03em}
+header p{max-width:34em;margin:22px 0 28px;font-size:1.15rem}
+.btn{display:inline-block;background:var(--pop);color:#141a3d;border:2px solid var(--pop);border-radius:8px;padding:11px 20px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.alt{background:transparent;color:inherit;border-color:currentColor}
+section{padding:52px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:220px 1fr;gap:24px}
+h2{font-size:2rem}
+h3{font-size:1.3rem;margin-bottom:4px}
+ul{list-style:none;padding:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags li{border:2px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:600}
+.item+.item{margin-top:22px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;cursor:pointer;margin-right:8px}
+.dots{margin-top:30px}
+footer{padding:30px 0;font-size:.95rem}
+@media(max-width:640px){section{grid-template-columns:1fr}nav{margin-bottom:48px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<h1>Asif<br>Khan</h1>
+<p>I’m a 3rd-year Computer Science diploma student from Lucknow, learning to design and build websites.</p>
+<a class="btn" href="#contact">Contact me</a><a class="btn alt" href="#project">See my project</a>
+<div class="dots">
+<button style="background:#2736c4" data-c="#2736c4" aria-label="Blue theme"></button>
+<button style="background:#0b6b57" data-c="#0b6b57" aria-label="Green theme"></button>
+<button style="background:#7a2462" data-c="#7a2462" aria-label="Plum theme"></button>
+</div>
+</div></header>
+<main class="w">
+<section id="about"><h2>About me</h2><p>I enjoy coding and creating websites. I know HTML and CSS, have basic knowledge of JavaScript and Python, and I’m keen to learn new technologies and improve my technical skills.</p></section>
+<section id="skills"><h2>Skills</h2><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript (Basic)</li><li>Python (Basic)</li><li>Web development basics</li><li>MS Office &amp; Excel</li><li>AI tools: ChatGPT, Claude, Gemini</li><li>Communication</li></ul></section>
+<section id="project"><h2>Project</h2><div><h3>Personal portfolio website</h3><p>A responsive one-page site with an introduction, skills and contact details, using HTML, CSS and basic JavaScript for interaction.</p></div></section>
+<section id="education"><h2>Education</h2><div>
+<div class="item"><h3>Diploma in Computer Science</h3><p>B.N. College of Engineering and Technology<br>3rd year, pursuing</p></div>
+<div class="item"><h3>Intermediate (UP Board), 70%</h3><p>Lal ji parsad vidya mandir inter college, 2023</p></div>
+<div class="item"><h3>High School (UP Board), 75%</h3><p>Lal ji parsad vidya mandir inter college, 2021</p></div>
+<div class="item"><h3>Web Development Workshop</h3><p>HTML and CSS fundamentals, web page design and basic JavaScript.</p></div>
+</div></section>
+<section id="contact"><h2>Contact</h2><div>
+<p>Lucknow, Uttar Pradesh<br>Phone: <a href="tel:+919628418727">+91 9628418727</a><br>Email: <a href="mailto:asuukhan165@gmail.com">asuukhan165@gmail.com</a></p>
+<p style="margin-top:18px"><button class="btn" id="copy">Copy email</button><span id="msg" role="status"></span></p>
+</div></section>
+</main>
+<footer class="w">Asif Khan · Hindi and English</footer>
+<script>
+document.querySelectorAll('[data-c]').forEach(function(b){
+  b.onclick=function(){document.documentElement.style.setProperty('--hero',b.dataset.c)};
+});
+document.getElementById('copy').onclick=function(){
+  var m=document.getElementById('msg');
+  navigator.clipboard.writeText('asuukhan165@gmail.com').then(function(){m.textContent='Email copied'},function(){m.textContent='Please select and copy the email above'});
+};
+</script>
+</body>
+</html>
